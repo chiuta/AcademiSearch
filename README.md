@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 5.3.3 · **Last updated:** 2026-11-22
+**Version:** 5.4.0 · **Last updated:** 2026-11-29
 
 **Status:** stable · **Offline:** needs internet for search (source APIs)
 
@@ -157,3 +157,9 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 AcademiSearch is a single-file HTML meta-search tool over 42 open-access academic sources (11 with live API results, 31 as direct-link portals), with an 8-language UI. It is not offline: searches go directly from the browser to third-party APIs, and arXiv/Semantic Scholar can use the allorigins.win CORS proxy only if you explicitly tick an opt-in checkbox (off by default). Only the UI language (localStorage) and optional API keys (sessionStorage) are stored. MIT licence. Filtered results can be exported as BibTeX, RIS or CSV (generated locally).
 
 Round 2 audit (2026-10-11): the allorigins.win proxy became opt-in. Audit: 2026-10-10 — verified the code (network requests, escaping of API results, CORS proxy: API keys are sent only in the direct header, never through the proxy), accessibility (axe) and operation (offline search: source errors handled). The figure "42 sources" matches: 11 API + 31 portals.
+
+## CSL JSON export and library de-duplication (5.4.0)
+
+- **CSL JSON export** (results and library): the buttons “CSL JSON” download a `.json` file (`application/vnd.citationstyles.csl+json`) that Zotero, Pandoc and Citation.js read. Authors written as “Family, Given” become `family`/`given`; anything else stays `literal` (the app does not guess). The item type follows the source category (articles, preprints, books, theses, data); the DOI is normalised. Local, no network requests.
+- **Library de-duplication:** the same work is recognised by its normalised DOI or, when one side has no DOI, by the normalised title (accents, case and punctuation ignored, any Unicode letters) with a compatible year and author. Saving or importing a reference already present (even under another key) no longer creates a second copy, and the new “Remove duplicates” button merges existing duplicates (missing fields are filled in, notes are joined). The search-time de-duplication across sources (5.0.0) is unchanged.
+- Tests on **synthetic data**: `tests/csl-dedup.test.mjs`. The new texts in fr/de/es/pt/it/hu are AI-assisted translations.

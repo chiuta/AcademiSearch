@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versão:** 5.3.3 · **Última atualização:** 2026-11-22
+**Versão:** 5.4.0 · **Última atualização:** 2026-11-29
 
 **Estado:** estável · **Offline:** requer Internet para a pesquisa (APIs das fontes)
 
@@ -139,3 +139,9 @@ Alexio — Alexandru-Ionuț Chiuță, contacto: alexio@trom.tf
 O AcademiSearch é uma ferramenta HTML de metapesquisa num único ficheiro sobre 42 fontes académicas de acesso aberto (11 com resultados em direto por API, 31 como portais com ligação direta), com interface em 8 idiomas. Não funciona offline: as pesquisas vão diretamente do navegador para API de terceiros, e o arXiv/Semantic Scholar só podem usar o proxy CORS allorigins.win se assinalar explicitamente uma caixa opt-in (desativada por predefinição). Apenas são guardados o idioma da interface (localStorage) e as chaves API opcionais (sessionStorage). Licença MIT. Os resultados filtrados podem ser exportados como BibTeX, RIS ou CSV (gerados localmente).
 
 Auditoria da ronda 2 (2026-10-11): o proxy allorigins.win passou a ser opt-in. Auditoria: 2026-10-10 — verificado o código (pedidos de rede, escape dos resultados da API, proxy CORS: as chaves API são enviadas apenas no cabeçalho direto, nunca através do proxy), a acessibilidade (axe) e o funcionamento (pesquisa offline: erros de fonte tratados). O número «42 fontes» corresponde: 11 API + 31 portais.
+
+## Exportação CSL JSON e deduplicação da biblioteca (5.4.0)
+
+- **Exportação CSL JSON** (resultados e biblioteca): ficheiro `.json` lido pelo Zotero, Pandoc e Citation.js. Autores «Apelido, Nome» → `family`/`given`, caso contrário `literal`. Local, sem pedidos de rede.
+- **Deduplicação da biblioteca:** a mesma obra é reconhecida pelo DOI normalizado ou, na falta dele, pelo título normalizado (sem acentos, maiúsculas nem pontuação) com ano e autor compatíveis; botão «Remover duplicados».
+- Testes com **dados sintéticos**: `tests/csl-dedup.test.mjs`. Os textos novos são traduções assistidas por IA.

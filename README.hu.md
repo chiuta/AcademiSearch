@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 5.3.3 · **Utolsó frissítés:** 2026-11-22
+**Verzió:** 5.4.0 · **Utolsó frissítés:** 2026-11-29
 
 **Állapot:** stabil · **Offline:** internet szükséges ehhez: a keresés (forrás-API-k)
 
@@ -139,3 +139,9 @@ Alexio — Alexandru-Ionuț Chiuță, kapcsolat: alexio@trom.tf
 Az AcademiSearch egy egyfájlos HTML metakereső eszköz 42 nyílt hozzáférésű tudományos forráshoz (11 élő API-eredménnyel, 31 közvetlen hivatkozású portálként), 8 nyelvű felülettel. Nem offline: a keresések közvetlenül a böngészőből mennek harmadik felek API-jaihoz, és az arXiv/Semantic Scholar csak akkor használhatja az allorigins.win CORS-proxyt, ha kifejezetten bejelölsz egy opt-in jelölőnégyzetet (alapértelmezés szerint kikapcsolva). Csak a felület nyelve (localStorage) és az opcionális API-kulcsok (sessionStorage) kerülnek tárolásra. MIT licenc. A szűrt eredmények exportálhatók BibTeX, RIS vagy CSV formátumban (helyben generálva).
 
 2. forduló auditja (2026-10-11): az allorigins.win proxy opt-in lett. Audit: 2026-10-10 — ellenőrizve a kód (hálózati kérések, az API-eredmények escape-elése, CORS-proxy: az API-kulcsok csak a közvetlen fejlécben kerülnek elküldésre, soha nem a proxyn keresztül), a hozzáférhetőség (axe) és a működés (offline keresés: a forráshibák kezelve). A „42 forrás” szám egyezik: 11 API + 31 portál.
+
+## CSL JSON-export és a könyvtár duplikátumszűrése (5.4.0)
+
+- **CSL JSON-export** (találatok és könyvtár): `.json` fájl, amelyet a Zotero, a Pandoc és a Citation.js olvas. A „Családnév, Keresztnév” szerzők `family`/`given` mezőt kapnak, a többi `literal`. Helyi, hálózati kérés nélkül.
+- **A könyvtár duplikátumszűrése:** ugyanazt a művet a normalizált DOI vagy – ennek hiányában – a normalizált cím (ékezetek, kis-/nagybetű és írásjelek nélkül) ismeri fel, összeférhető évvel és szerzővel; „Duplikátumok eltávolítása” gomb.
+- Tesztek **szintetikus adatokon**: `tests/csl-dedup.test.mjs`. Az új szövegek MI-támogatott (gépi) fordítások.

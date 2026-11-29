@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version:** 5.3.3 · **Zuletzt aktualisiert:** 2026-11-22
+**Version:** 5.4.0 · **Zuletzt aktualisiert:** 2026-11-29
 
 **Status:** stabil · **Offline:** braucht Internet für die Suche (Quellen-APIs)
 
@@ -139,3 +139,9 @@ Alexio — Alexandru-Ionuț Chiuță, Kontakt: alexio@trom.tf
 AcademiSearch ist ein HTML-Metasuchwerkzeug in einer einzigen Datei über 42 akademische Open-Access-Quellen (11 mit Live-API-Ergebnissen, 31 als Portale mit direktem Link), mit einer Oberfläche in 8 Sprachen. Es ist nicht offline: Suchen gehen direkt vom Browser an APIs von Drittanbietern, und arXiv/Semantic Scholar können den CORS-Proxy allorigins.win nur verwenden, wenn Sie ein Opt-in-Kontrollkästchen ausdrücklich anhaken (standardmäßig aus). Gespeichert werden nur die Oberflächensprache (localStorage) und optionale API-Schlüssel (sessionStorage). MIT-Lizenz. Gefilterte Ergebnisse können als BibTeX, RIS oder CSV exportiert werden (lokal erzeugt).
 
 Audit der Runde 2 (2026-10-11): Der Proxy allorigins.win wurde zum Opt-in. Audit: 2026-10-10 — geprüft wurden der Code (Netzwerkanfragen, Escaping der API-Ergebnisse, CORS-Proxy: API-Schlüssel werden nur im direkten Header gesendet, nie über den Proxy), die Barrierefreiheit (axe) und die Funktion (Offline-Suche: Quellenfehler werden behandelt). Die Zahl „42 Quellen“ stimmt: 11 API + 31 Portale.
+
+## CSL-JSON-Export und Deduplizierung der Bibliothek (5.4.0)
+
+- **CSL-JSON-Export** (Ergebnisse und Bibliothek): `.json`-Datei, lesbar für Zotero, Pandoc und Citation.js. Autoren „Familie, Vorname“ → `family`/`given`, sonst `literal`. Lokal, ohne Netzwerkanfragen.
+- **Deduplizierung der Bibliothek:** dasselbe Werk wird am normalisierten DOI oder, falls dieser fehlt, am normalisierten Titel (ohne Akzente, Groß-/Kleinschreibung und Satzzeichen) mit passendem Jahr und Autor erkannt; Schaltfläche „Duplikate bereinigen“.
+- Tests mit **synthetischen Daten**: `tests/csl-dedup.test.mjs`. Die neuen Texte sind KI-gestützte (automatische) Übersetzungen.

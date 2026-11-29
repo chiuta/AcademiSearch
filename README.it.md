@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 5.3.3 · **Ultimo aggiornamento:** 2026-11-22
+**Versione:** 5.4.0 · **Ultimo aggiornamento:** 2026-11-29
 
 **Stato:** stabile · **Offline:** richiede Internet per la ricerca (API delle fonti)
 
@@ -139,3 +139,9 @@ Alexio — Alexandru-Ionuț Chiuță, contatto: alexio@trom.tf
 AcademiSearch è un meta-motore di ricerca HTML in un unico file su 42 fonti accademiche ad accesso aperto (11 con risultati in tempo reale tramite API, 31 come portali con link diretto), con interfaccia in 8 lingue. Non è offline: le ricerche vanno direttamente dal browser alle API di terzi, e arXiv/Semantic Scholar possono usare il proxy CORS allorigins.win solo se selezioni esplicitamente una casella opt-in (disattivata per impostazione predefinita). Vengono conservati solo la lingua dell'interfaccia (localStorage) e le eventuali chiavi API (sessionStorage). Licenza MIT. I risultati filtrati possono essere esportati in BibTeX, RIS o CSV (generati localmente).
 
 Audit del round 2 (2026-10-11): il proxy allorigins.win è diventato opt-in. Audit: 2026-10-10 — verificato il codice (richieste di rete, escape dei risultati delle API, proxy CORS: le chiavi API vengono inviate solo nell'intestazione diretta, mai attraverso il proxy), l'accessibilità (axe) e il funzionamento (ricerca offline: errori delle fonti gestiti). Il numero «42 fonti» corrisponde: 11 API + 31 portali.
+
+## Export CSL JSON e deduplicazione della biblioteca (5.4.0)
+
+- **Export CSL JSON** (risultati e biblioteca): file `.json` leggibile da Zotero, Pandoc e Citation.js. Autori «Cognome, Nome» → `family`/`given`, altrimenti `literal`. Locale, senza richieste di rete.
+- **Deduplicazione della biblioteca:** la stessa opera è riconosciuta per DOI normalizzato o, in sua assenza, per titolo normalizzato (accenti, maiuscole e punteggiatura ignorati) con anno e autore compatibili; pulsante «Rimuovi i duplicati».
+- Test su **dati sintetici**: `tests/csl-dedup.test.mjs`. I nuovi testi sono traduzioni assistite da IA.

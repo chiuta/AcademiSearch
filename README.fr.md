@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version :** 5.3.3 · **Dernière mise à jour :** 2026-11-22
+**Version :** 5.4.0 · **Dernière mise à jour :** 2026-11-29
 
 **Statut:** stable · **Offline:** nécessite Internet pour la recherche (API des sources)
 
@@ -139,3 +139,9 @@ Alexio — Alexandru-Ionuț Chiuță, contact : alexio@trom.tf
 AcademiSearch est un méta-moteur de recherche HTML en un seul fichier couvrant 42 sources académiques en libre accès (11 avec résultats en direct par API, 31 sous forme de portails à lien direct), avec une interface en 8 langues. Il n'est pas hors ligne : les recherches vont directement du navigateur vers des API tierces, et arXiv/Semantic Scholar ne peuvent utiliser le proxy CORS allorigins.win que si vous cochez explicitement une case opt-in (désactivée par défaut). Seules la langue de l'interface (localStorage) et les clés API facultatives (sessionStorage) sont conservées. Licence MIT. Les résultats filtrés peuvent être exportés en BibTeX, RIS ou CSV (générés localement).
 
 Audit du tour 2 (2026-10-11) : le proxy allorigins.win est devenu opt-in. Audit : 2026-10-10 — vérification du code (requêtes réseau, échappement des résultats d'API, proxy CORS : les clés API ne sont envoyées que dans l'en-tête direct, jamais via le proxy), de l'accessibilité (axe) et du fonctionnement (recherche hors ligne : erreurs de source gérées). Le nombre « 42 sources » correspond : 11 API + 31 portails.
+
+## Export CSL JSON et déduplication de la bibliothèque (5.4.0)
+
+- **Export CSL JSON** (résultats et bibliothèque) : fichier `.json` lisible par Zotero, Pandoc et Citation.js. Auteurs « Famille, Prénom » → `family`/`given`, sinon `literal`. Local, sans requête réseau.
+- **Déduplication de la bibliothèque :** même œuvre reconnue par DOI normalisé ou, à défaut, par titre normalisé (accents, casse, ponctuation ignorés) avec année et auteur compatibles ; bouton « Supprimer les doublons ».
+- Tests sur **données synthétiques** : `tests/csl-dedup.test.mjs`. Les nouveaux textes sont des traductions assistées par IA.

@@ -2,6 +2,12 @@
 
 Format: [SemVer](https://semver.org/lang/ro/) (MAJOR.MINOR.PATCH). Istoricul complet al versiunilor anterioare este în secțiunea „Istoric / Changelog” din [README.ro.md](README.ro.md).
 
+## 5.4.0 — 2026-11-29
+
+- Nou: export CSL JSON (rezultate și bibliotecă), local, fără rețea; autorii „Familie, Prenume” → `family`/`given`, restul `literal`.
+- Nou: deduplicarea bibliotecii după DOI normalizat sau titlu normalizat (fără diacritice, litere Unicode) cu an/autor compatibile; salvarea/importul nu mai creează a doua copie; butonul „Curăță dublurile”. Corectat: titlurile fără litere latine nu mai produceau aceeași cheie de bibliotecă (`t:|an`).
+- Teste pe date sintetice: `tests/csl-dedup.test.mjs`. Textele noi în fr/de/es/pt/it/hu sunt traduceri asistate de AI.
+
 ## 5.3.3 — 2026-11-19
 
 - În franceză și spaniolă la 320 px, eticheta «ⓘ Les clés sont optionnelles mais recommandées» / «ⓘ Las claves son opcionales pero recomendadas» trece pe mai multe rânduri în loc să împingă pagina în derulare orizontală (constatat de bateria adversarială din 19 noiembrie 2026, verificat înainte/după)

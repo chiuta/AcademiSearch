@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 5.3.3 · **Ultima actualizare:** 2026-11-22
+**Versiune:** 5.4.0 · **Ultima actualizare:** 2026-11-29
 
 **Stare:** stabil · **Offline:** cere internet pentru căutare (API-urile surselor)
 
@@ -157,3 +157,9 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 AcademiSearch este un instrument de meta-căutare într-un singur fișier HTML peste 42 de surse academice cu acces deschis (11 cu rezultate API în direct, 31 ca portaluri cu link direct), cu interfață în 8 limbi. Nu este offline: căutările pleacă direct din browser către API-uri terțe, iar arXiv/Semantic Scholar pot folosi proxy-ul CORS allorigins.win doar dacă bifezi explicit o casetă opt-in (dezactivată implicit). Se stochează doar limba interfeței (localStorage) și cheile API opționale (sessionStorage). Licență MIT. Rezultatele filtrate pot fi exportate ca BibTeX, RIS sau CSV (generate local).
 
 Audit rundă 2 (2026-10-11): proxy-ul allorigins.win a devenit opt-in. Audit: 2026-10-10 — verificat codul (cereri de rețea, escapare rezultate API, proxy CORS: cheile API se trimit doar în antet direct, niciodată prin proxy), accesibilitate (axe) și funcționarea (căutare offline: erori de sursă gestionate). Numărul „42 de surse” corespunde: 11 API + 31 portaluri.
+
+## Export CSL JSON și deduplicarea bibliotecii (5.4.0)
+
+- **Export CSL JSON** (rezultate și bibliotecă): butoanele „CSL JSON” descarcă un fișier `.json` (`application/vnd.citationstyles.csl+json`) pe care îl citesc Zotero, Pandoc și Citation.js. Autorii scriși „Familie, Prenume” devin `family`/`given`; restul rămân `literal` (aplicația nu ghicește). Tipul urmează categoria sursei (articole, preprinturi, cărți, teze, date); DOI-ul e normalizat. Local, fără cereri de rețea.
+- **Deduplicarea bibliotecii:** aceeași lucrare se recunoaște după DOI normalizat sau, când o parte nu are DOI, după titlul normalizat (fără diacritice, majuscule și punctuație; orice literă Unicode) cu an și autor compatibile. Salvarea sau importul unei referințe deja existente (chiar sub altă cheie) nu mai creează o a doua copie, iar butonul nou „Curăță dublurile” unește dublurile existente (se completează câmpurile lipsă, notele se alătură). Deduplicarea între surse din timpul căutării (5.0.0) rămâne neschimbată.
+- Teste pe **date sintetice**: `tests/csl-dedup.test.mjs`. Textele noi în fr/de/es/pt/it/hu sunt traduceri asistate de AI.
