@@ -146,7 +146,7 @@ Descărcați `index.html` și deschideți-l în browser. Interfața pornește lo
 
 ## Licență
 
-MIT — vezi fișierul LICENSE
+Apache-2.0 — vezi fișierul LICENSE
 
 ## Autor
 
@@ -154,6 +154,6 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf
 
 ## Rezumat
 
-AcademiSearch este un instrument de meta-căutare într-un singur fișier HTML peste 42 de surse academice cu acces deschis (11 cu rezultate API în direct, 31 ca portaluri cu link direct), cu interfață în 8 limbi. Nu este offline: căutările pleacă direct din browser către API-uri terțe, iar arXiv/Semantic Scholar pot folosi proxy-ul CORS allorigins.win doar dacă bifezi explicit o casetă opt-in (dezactivată implicit). Se stochează doar limba interfeței (localStorage) și cheile API opționale (sessionStorage). Licență MIT. Rezultatele filtrate pot fi exportate ca BibTeX, RIS sau CSV (generate local).
+AcademiSearch este un instrument de meta-căutare într-un singur fișier HTML peste 42 de surse academice cu acces deschis (11 cu rezultate API în direct, 31 ca portaluri cu link direct), cu interfață în 8 limbi. Nu este offline: căutările pleacă direct din browser către API-uri terțe, iar arXiv/Semantic Scholar pot folosi proxy-ul CORS allorigins.win doar dacă bifezi explicit o casetă opt-in (dezactivată implicit). Se stochează doar limba interfeței (localStorage) și cheile API opționale (sessionStorage). Licență Apache-2.0. Rezultatele filtrate pot fi exportate ca BibTeX, RIS sau CSV (generate local).
 
 Audit rundă 2 (2026-10-11): proxy-ul allorigins.win a devenit opt-in. Audit: 2026-10-10 — verificat codul (cereri de rețea, escapare rezultate API, proxy CORS: cheile API se trimit doar în antet direct, niciodată prin proxy), accesibilitate (axe) și funcționarea (căutare offline: erori de sursă gestionate). Numărul „42 de surse” corespunde: 11 API + 31 portaluri.

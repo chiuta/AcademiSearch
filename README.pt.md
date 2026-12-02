@@ -128,7 +128,7 @@ Descarregue `index.html` e abra-o num navegador. A interface arranca localmente,
 
 ## Licença
 
-MIT — consulte o ficheiro LICENSE
+Apache-2.0 — consulte o ficheiro LICENSE
 
 ## Autor
 
@@ -136,6 +136,6 @@ Alexio — Alexandru-Ionuț Chiuță, contacto: alexio@trom.tf
 
 ## Resumo
 
-O AcademiSearch é uma ferramenta HTML de metapesquisa num único ficheiro sobre 42 fontes académicas de acesso aberto (11 com resultados em direto por API, 31 como portais com ligação direta), com interface em 8 idiomas. Não funciona offline: as pesquisas vão diretamente do navegador para API de terceiros, e o arXiv/Semantic Scholar só podem usar o proxy CORS allorigins.win se assinalar explicitamente uma caixa opt-in (desativada por predefinição). Apenas são guardados o idioma da interface (localStorage) e as chaves API opcionais (sessionStorage). Licença MIT. Os resultados filtrados podem ser exportados como BibTeX, RIS ou CSV (gerados localmente).
+O AcademiSearch é uma ferramenta HTML de metapesquisa num único ficheiro sobre 42 fontes académicas de acesso aberto (11 com resultados em direto por API, 31 como portais com ligação direta), com interface em 8 idiomas. Não funciona offline: as pesquisas vão diretamente do navegador para API de terceiros, e o arXiv/Semantic Scholar só podem usar o proxy CORS allorigins.win se assinalar explicitamente uma caixa opt-in (desativada por predefinição). Apenas são guardados o idioma da interface (localStorage) e as chaves API opcionais (sessionStorage). Licença Apache-2.0. Os resultados filtrados podem ser exportados como BibTeX, RIS ou CSV (gerados localmente).
 
 Auditoria da ronda 2 (2026-10-11): o proxy allorigins.win passou a ser opt-in. Auditoria: 2026-10-10 — verificado o código (pedidos de rede, escape dos resultados da API, proxy CORS: as chaves API são enviadas apenas no cabeçalho direto, nunca através do proxy), a acessibilidade (axe) e o funcionamento (pesquisa offline: erros de fonte tratados). O número «42 fontes» corresponde: 11 API + 31 portais.

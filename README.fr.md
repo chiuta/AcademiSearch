@@ -128,7 +128,7 @@ Téléchargez `index.html` et ouvrez-le dans un navigateur. L'interface démarre
 
 ## Licence
 
-MIT — voir le fichier LICENSE
+Apache-2.0 — voir le fichier LICENSE
 
 ## Auteur
 
@@ -136,6 +136,6 @@ Alexio — Alexandru-Ionuț Chiuță, contact : alexio@trom.tf
 
 ## Résumé
 
-AcademiSearch est un méta-moteur de recherche HTML en un seul fichier couvrant 42 sources académiques en libre accès (11 avec résultats en direct par API, 31 sous forme de portails à lien direct), avec une interface en 8 langues. Il n'est pas hors ligne : les recherches vont directement du navigateur vers des API tierces, et arXiv/Semantic Scholar ne peuvent utiliser le proxy CORS allorigins.win que si vous cochez explicitement une case opt-in (désactivée par défaut). Seules la langue de l'interface (localStorage) et les clés API facultatives (sessionStorage) sont conservées. Licence MIT. Les résultats filtrés peuvent être exportés en BibTeX, RIS ou CSV (générés localement).
+AcademiSearch est un méta-moteur de recherche HTML en un seul fichier couvrant 42 sources académiques en libre accès (11 avec résultats en direct par API, 31 sous forme de portails à lien direct), avec une interface en 8 langues. Il n'est pas hors ligne : les recherches vont directement du navigateur vers des API tierces, et arXiv/Semantic Scholar ne peuvent utiliser le proxy CORS allorigins.win que si vous cochez explicitement une case opt-in (désactivée par défaut). Seules la langue de l'interface (localStorage) et les clés API facultatives (sessionStorage) sont conservées. Licence Apache-2.0. Les résultats filtrés peuvent être exportés en BibTeX, RIS ou CSV (générés localement).
 
 Audit du tour 2 (2026-10-11) : le proxy allorigins.win est devenu opt-in. Audit : 2026-10-10 — vérification du code (requêtes réseau, échappement des résultats d'API, proxy CORS : les clés API ne sont envoyées que dans l'en-tête direct, jamais via le proxy), de l'accessibilité (axe) et du fonctionnement (recherche hors ligne : erreurs de source gérées). Le nombre « 42 sources » correspond : 11 API + 31 portails.
