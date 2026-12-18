@@ -111,8 +111,8 @@
     "academisearch.lang",
     "academisearch.library"
   ],
-  "sizeBytes": 1538416,
-  "sha256": "215bd4b5948caeed2882853c91b5f9c2ead248fded757ce4a992b18c3fca4445",
+  "sizeBytes": 1540017,
+  "sha256": "22cf39cb4c3bb1de178890f6b995bc79d35a20e49c41de7d47cdf798d4f23a1a",
   "csp": {
     "present": true,
     "directives": {
