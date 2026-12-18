@@ -111,8 +111,8 @@
     "academisearch.lang",
     "academisearch.library"
   ],
-  "sizeBytes": 1507284,
-  "sha256": "725a8e09ae5a607ef1d834ecd67c6441b4cb4baee591c955d538ff146ab13d68",
+  "sizeBytes": 1538416,
+  "sha256": "215bd4b5948caeed2882853c91b5f9c2ead248fded757ce4a992b18c3fca4445",
   "csp": {
     "present": true,
     "directives": {
@@ -160,6 +160,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -170,7 +171,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -181,6 +182,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -190,5 +192,16 @@
       "search"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 37,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
