@@ -111,8 +111,8 @@
     "academisearch.lang",
     "academisearch.library"
   ],
-  "sizeBytes": 1541352,
-  "sha256": "9bf2872fcb27520ef10e0a9af820b77086ff50fd45e8c0309e8d6623a1597928",
+  "sizeBytes": 1543789,
+  "sha256": "14784856d182bd3b945e25b9787277e079568050e526239d5b76d90e1982e1a9",
   "csp": {
     "present": true,
     "directives": {
@@ -125,7 +125,7 @@
       "base-uri": "'self'",
       "form-action": "'self'",
       "worker-src": "'self' blob:",
-      "script-src": "'self' blob: sha256×11",
+      "script-src": "'self' blob: sha256×12",
       "connect-src": "'self' https://api.crossref.org https://api.openaire.eu https://api.unpaywall.org https://api.allorigins.win https://archive.org https://openlibrary.org https://gutendex.com https://api.semanticscholar.org https://api.core.ac.uk https://api.openalex.org https://export.arxiv.org https://zenodo.org https://doaj.org https://www.ebi.ac.uk",
       "manifest-src": "'self'",
       "upgrade-insecure-requests": "''"
