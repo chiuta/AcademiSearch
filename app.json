@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "academisearch",
   "name": "AcademiSearch — 42 Surse Academice Multilingve",
-  "version": "5.3.4",
-  "updated": "2026-11-30",
+  "version": "5.4.0",
+  "updated": "2026-12-26",
   "description": "Motor de căutare academic unificat gratuit — 42 surse open-access în 7 limbi + surse multilingve: arXiv, PubMed, CORE, Zenodo, CEEOL, Gallica, Dialnet și altele. Ideal pentru studenți, doctoranzi și cercetători.",
   "egress": [
     {
@@ -111,8 +111,8 @@
     "academisearch.lang",
     "academisearch.library"
   ],
-  "sizeBytes": 1548783,
-  "sha256": "39646d67a20fdea9c4584697b1945742fc2e58f7b8189fe9cc7ad2e376edffd6",
+  "sizeBytes": 1549462,
+  "sha256": "ba3f6a7d62b1cf734c05ebc6e22b26aa885e1e67421c6bf8c0062da0c48105e1",
   "csp": {
     "present": true,
     "directives": {
