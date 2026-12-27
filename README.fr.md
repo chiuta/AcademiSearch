@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version :** 5.4.1 · **Dernière mise à jour :** 2026-12-27
+**Version :** 5.4.2 · **Dernière mise à jour :** 2026-12-27
 
 **Statut:** stable · **Offline:** nécessite Internet pour la recherche (API des sources)
 
